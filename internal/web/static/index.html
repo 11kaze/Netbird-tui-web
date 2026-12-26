@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>NetBird</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div id="gate" hidden><div><h1>NetBird</h1><p id="gate-msg"></p></div></div>
+
+<div id="app" hidden>
+  <aside>
+    <section id="conn" data-state="loading">
+      <p class="state"><i class="dot"></i><strong id="conn-state" role="status">Loading</strong></p>
+      <button id="ip" class="ip" title="Copy IP address"></button>
+      <p id="fqdn" class="muted wrap"></p>
+      <button id="toggle" class="btn primary wide" disabled>Connect</button>
+      <button id="signin" class="btn wide">Sign in to a server</button>
+    </section>
+
+    <section>
+      <h2>Device</h2>
+      <dl id="device"></dl>
+    </section>
+
+    <section id="sudo-box">
+      <label class="check"><input type="checkbox" id="sudo"> Make changes with sudo</label>
+      <p class="muted small">If a password is needed, it is asked for in the terminal running nbtui.</p>
+    </section>
+  </aside>
+
+  <main>
+    <div id="banner" class="banner" role="alert" hidden></div>
+    <ol id="path" aria-label="Connection path"></ol>
+
+    <div id="tabs" role="tablist">
+      <button role="tab" id="tab-peers" aria-controls="view-peers">Peers <span id="n-peers"></span></button>
+      <button role="tab" id="tab-networks" aria-controls="view-networks">Networks <span id="n-networks"></span></button>
+      <button role="tab" id="tab-profiles" aria-controls="view-profiles">Profiles <span id="n-profiles"></span></button>
+      <button role="tab" id="tab-activity" aria-controls="view-activity">Activity</button>
+    </div>
+
+    <section id="view-peers" role="tabpanel" aria-labelledby="tab-peers">
+      <div class="tools">
+        <input type="search" id="peer-q" placeholder="Filter by name or IP" aria-label="Filter peers">
+        <label class="check"><input type="checkbox" id="peer-on"> Connected only</label>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>Peer</th><th>IP</th><th>Status</th><th>Route</th><th class="num">Latency</th><th class="num">Received</th><th class="num">Sent</th><th class="num">Handshake</th></tr></thead>
+        <tbody id="peers"></tbody>
+      </table></div>
+      <p id="peers-empty" class="empty" hidden></p>
+    </section>
+
+    <section id="view-networks" role="tabpanel" aria-labelledby="tab-networks">
+      <div class="tools"><input type="search" id="net-q" placeholder="Filter by name or range" aria-label="Filter networks"></div>
+      <ul id="networks" class="rows"></ul>
+      <p id="networks-empty" class="empty" hidden></p>
+    </section>
+
+    <section id="view-profiles" role="tabpanel" aria-labelledby="tab-profiles">
+      <div class="tools"><p class="muted">Each profile keeps its own server and login.</p><button id="add-profile" class="btn">Add profile</button></div>
+      <ul id="profiles" class="rows"></ul>
+      <p id="profiles-empty" class="empty" hidden></p>
+    </section>
+
+    <section id="view-activity" role="tabpanel" aria-labelledby="tab-activity">
+      <h2>Commands from this window</h2>
+      <div id="jobs"></div>
+      <h2>NetBird events</h2>
+      <ul id="events" class="rows"></ul>
+    </section>
+  </main>
+</div>
+
+<div id="toast" role="status" hidden></div>
+
+<dialog id="dlg" aria-labelledby="dlg-title"><form id="dlg-form">
+  <h1 id="dlg-title"></h1><div id="dlg-body"></div>
+  <p id="dlg-err" class="err" role="alert"></p>
+  <div class="actions"><button type="button" id="dlg-cancel" class="btn">Cancel</button><button id="dlg-ok" class="btn primary"></button></div>
+</form></dialog>
+</body>
+</html>
